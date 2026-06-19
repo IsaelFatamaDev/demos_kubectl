@@ -1,0 +1,208 @@
+{
+  "info": {
+    "name": "Demo Kubectl - Microservicios",
+    "_postman_id": "demo-kubectl-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "productos_url",
+      "value": "http://localhost:8081",
+      "description": "Solo accesible via port-forward: kubectl port-forward svc/isael-fatama-ms-productos 8081:80 -n isael-fatama"
+    },
+    {
+      "key": "pedidos_url",
+      "value": "http://localhost:8080",
+      "description": "Accesible directo via LoadBalancer en Docker Desktop"
+    }
+  ],
+  "item": [
+    {
+      "name": "MS Productos",
+      "item": [
+        {
+          "name": "Find All Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{productos_url}}/api/productos",
+              "host": ["{{productos_url}}"],
+              "path": ["api", "productos"]
+            }
+          }
+        },
+        {
+          "name": "Find Product By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{productos_url}}/api/productos/1",
+              "host": ["{{productos_url}}"],
+              "path": ["api", "productos", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"SSD 1TB\",\n  \"price\": 120.00,\n  \"stock\": 40\n}"
+            },
+            "url": {
+              "raw": "{{productos_url}}/api/productos",
+              "host": ["{{productos_url}}"],
+              "path": ["api", "productos"]
+            }
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Laptop HP Updated\",\n  \"price\": 2600.00,\n  \"stock\": 45\n}"
+            },
+            "url": {
+              "raw": "{{productos_url}}/api/productos/1",
+              "host": ["{{productos_url}}"],
+              "path": ["api", "productos", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Product (Soft)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{productos_url}}/api/productos/1",
+              "host": ["{{productos_url}}"],
+              "path": ["api", "productos", "1"]
+            }
+          }
+        },
+        {
+          "name": "Decrease Stock",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{productos_url}}/api/productos/1/decrease-stock?quantity=5",
+              "host": ["{{productos_url}}"],
+              "path": ["api", "productos", "1", "decrease-stock"],
+              "query": [
+                {
+                  "key": "quantity",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{productos_url}}/actuator/health",
+              "host": ["{{productos_url}}"],
+              "path": ["actuator", "health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "MS Pedidos",
+      "item": [
+        {
+          "name": "Find All Orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{pedidos_url}}/api/pedidos",
+              "host": ["{{pedidos_url}}"],
+              "path": ["api", "pedidos"]
+            }
+          }
+        },
+        {
+          "name": "Find Order By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{pedidos_url}}/api/pedidos/1",
+              "host": ["{{pedidos_url}}"],
+              "path": ["api", "pedidos", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": 2,\n  \"quantity\": 3\n}"
+            },
+            "url": {
+              "raw": "{{pedidos_url}}/api/pedidos",
+              "host": ["{{pedidos_url}}"],
+              "path": ["api", "pedidos"]
+            }
+          }
+        },
+        {
+          "name": "Cancel Order",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{pedidos_url}}/api/pedidos/1/cancel",
+              "host": ["{{pedidos_url}}"],
+              "path": ["api", "pedidos", "1", "cancel"]
+            }
+          }
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{pedidos_url}}/actuator/health",
+              "host": ["{{pedidos_url}}"],
+              "path": ["actuator", "health"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
